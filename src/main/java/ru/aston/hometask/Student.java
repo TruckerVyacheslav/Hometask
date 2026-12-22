@@ -1,23 +1,25 @@
-package HW2;
+package ru.aston.hometask;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
-public class Student {
-    private final String name;
-    public List<Book> books;
-
-    @JsonCreator
-    public Student(@JsonProperty("name") String name, @JsonProperty ("books") List<Book> books) {
-        this.name = name;
-        this.books = books;
+public record Student(String name, List<Book> books) {
+    @Override
+    public List<Book> books() {
+        return List.copyOf(books);
     }
 
-    public String getName() { return this.name; }
+    @JsonCreator
+    public Student(@JsonProperty("name") String name, @JsonProperty("books") List<Book> books) {
+        this.name = name;
+        this.books = List.copyOf(books);
+    }
 
-    public String toString() {
+    @Override
+    public @NonNull String toString() {
         StringBuilder bookTable = new StringBuilder();
 
         for (Book book : this.books) {
